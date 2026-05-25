@@ -1,0 +1,47 @@
+#!/bin/sh
+
+while true; do
+    clear
+    echo ""
+    echo -e "\033[35m"
+    echo "  ______          _      ____   _____ "
+    echo " |___  /         | |    / __ \ / ____|"
+    echo "    / / ___ _ __ | |__ | |  | | (___  "
+    echo "   / / / _ \ '_ \| '_ \| |  | |\___ \ "
+    echo "  / /_|  __/ |_) | | | | |__| |____) |"
+    echo " /_____\___| .__/|_| |_|\____/|_____/ "
+    echo "           | |                         "
+    echo "           |_|                         "
+    echo -e "\033[0m"
+    echo -e "\033[37m      Simple. Fast. Yours.\033[0m"
+    echo ""
+    echo -e "\033[35m  ══════════════════════════════════════\033[0m"
+    echo -e "\033[37m  1) File Browser"
+    echo "  2) Text Editor"
+    echo "  3) System Info"
+    echo "  4) Music Player"
+    echo -e "  5) Shutdown\033[0m"
+    echo -e "\033[35m  ══════════════════════════════════════\033[0m"
+    echo ""
+    echo -ne "\033[37m  Select: \033[0m"
+    read choice
+
+    case $choice in
+        1) ranger ;;
+        2) nano ;;
+        3) clear
+           echo -e "\033[35m  ZephOS System Info\033[0m"
+           echo -e "\033[35m  ══════════════════\033[0m"
+           uname -a
+           echo ""
+           cat /proc/meminfo | grep MemTotal
+           cat /proc/cpuinfo | grep "model name" | head -1
+           echo ""
+           echo "Press Enter to return..."
+           read ;;
+        4) echo "No music files found. Press Enter to return..."
+           read ;;
+        5) poweroff ;;
+        *) echo "Invalid option" ;;
+    esac
+done
