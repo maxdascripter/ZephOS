@@ -1,3 +1,5 @@
+[![Discord](https://img.shields.io/badge/Discord-ZephOS-7B2FBE)](https://discord.gg/6WJHZg4Gfd)
+
 # ZephOS
 
 A minimal, elegant custom Linux OS built from scratch using Buildroot.
